@@ -1,0 +1,26 @@
+{
+  "name": "demo",
+  "description": "Echo a value, uppercase it, then JSON-encode the result.",
+  "steps": [
+    {
+      "id": "echo",
+      "kind": "tool",
+      "target": "echo",
+      "input": { "text": "{{inputs.text}}" }
+    },
+    {
+      "id": "shout",
+      "kind": "tool",
+      "target": "string.upper",
+      "input": { "text": "{{steps.echo.result}}" },
+      "depends_on": ["echo"]
+    },
+    {
+      "id": "encode",
+      "kind": "tool",
+      "target": "json.dump",
+      "input": { "value": "{{steps.shout.result}}" },
+      "depends_on": ["shout"]
+    }
+  ]
+}
