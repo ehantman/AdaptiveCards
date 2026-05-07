@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentos"
+version = "0.1.0"
+description = "AgentOS — foundation for LDI Connect's agentic workforce, workflow, and automation platform."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "LDI Connect" }]
+dependencies = []
+
+[project.scripts]
+agentos = "agentos.api.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agentos*"]
