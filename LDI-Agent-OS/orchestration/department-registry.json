@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "name": "business-analyst",
+    "status": "live",
+    "sub_agents": [
+      {"name": "intake-clarifier", "role": "Turns asks into precise work items"},
+      {"name": "data-puller", "role": "Fetches raw data via shared skills"},
+      {"name": "report-builder", "role": "Produces docx/xlsx/pdf from templates"},
+      {"name": "dashboard-publisher", "role": "Refreshes Power BI dashboards"}
+    ],
+    "connected_systems": ["MS365", "SalesChain", "e-automate", "Power BI", "CEO Juice"],
+    "sensitivity_tier": 2,
+    "handoff_keywords": ["analysis", "report", "dashboard", "metrics", "recon", "scorecard"],
+    "deployed_at": "TODO(Matt) -- actual launch date",
+    "owner": "Matt Stabile"
+  }
+]

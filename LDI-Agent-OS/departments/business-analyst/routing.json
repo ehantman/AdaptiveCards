@@ -1,0 +1,46 @@
+{
+  "$schema": "../../orchestration/_schemas/routing.schema.json",
+  "department": "business-analyst",
+  "default_entry_point": "intake-clarifier",
+  "internal_routes": [
+    {
+      "from": "intake-clarifier",
+      "to": "data-puller",
+      "when": "intake-clarified",
+      "payload": "work-item-yaml"
+    },
+    {
+      "from": "data-puller",
+      "to": "report-builder",
+      "when": "data-staged AND expected_output IN [docx, xlsx, pdf]",
+      "payload": "work-item-id + raw-manifest"
+    },
+    {
+      "from": "data-puller",
+      "to": "dashboard-publisher",
+      "when": "data-staged AND expected_output == dashboard",
+      "payload": "work-item-id + raw-manifest"
+    }
+  ],
+  "external_routes": [
+    {
+      "to": "sales-operations.pricing-advisor",
+      "when": "intake-clarifier detects pricing/contract context",
+      "status_required": "live",
+      "handoff_keywords": ["pricing", "contract", "deal-history"]
+    },
+    {
+      "to": "service-field-ops",
+      "when": "intake-clarifier detects field-service/parts context",
+      "status_required": "live",
+      "handoff_keywords": ["service", "parts", "ticket", "MTTR"]
+    },
+    {
+      "to": "_system.governance",
+      "when": "any sub-agent detects Tier 3 cross-flow",
+      "approver": "Raine"
+    }
+  ],
+  "handoff_block_format": "see ~/LDI-Agent-OS/CLAUDE.md (canonical)",
+  "audit_log_required": true
+}
