@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  LDI Agent OS — Windows Installer (MSI)
+
+  Per-user install of the LDI Agent OS scaffold under
+  %LOCALAPPDATA%\LDI-Agent-OS by default. INSTALLFOLDER is overridable
+  at install time, e.g.:
+
+    msiexec /i LDI-Agent-OS.msi INSTALLFOLDER="C:\Users\sam\LDI-Agent-OS"
+
+  UpgradeCode is stable across versions (UUIDv5 derived from
+  ldiconnect.com/LDI-Agent-OS). Do not change it — Windows Installer
+  uses it to identify upgrades.
+-->
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+
+  <Product
+    Id="*"
+    Name="LDI Agent OS"
+    Language="1033"
+    Version="0.1.0"
+    Manufacturer="LDI Connect"
+    UpgradeCode="0B78FFE3-FA7C-5DB2-88DE-DF314DA47381">
+
+    <Package
+      InstallerVersion="500"
+      Compressed="yes"
+      InstallScope="perUser"
+      Manufacturer="LDI Connect"
+      Description="LDI Agent OS — governance-aware multi-agent scaffold (Tier 3 partial)"
+      Comments="Test build. Phase 2.5 governance docs and Tiers 0/1/2 not included." />
+
+    <!-- MajorUpgrade omitted: wixl 0.103 emits this table differently;
+         we use Upgrade element below for explicit control. -->
+    <Upgrade Id="0B78FFE3-FA7C-5DB2-88DE-DF314DA47381">
+      <UpgradeVersion
+        Minimum="0.0.1"
+        IncludeMinimum="yes"
+        OnlyDetect="no"
+        Property="OLDERVERSIONBEINGUPGRADED" />
+    </Upgrade>
+    <InstallExecuteSequence>
+      <RemoveExistingProducts After="InstallInitialize" />
+    </InstallExecuteSequence>
+
+    <Media Id="1" Cabinet="ldiagentos.cab" EmbedCab="yes" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="INSTALLFOLDER" Name="LDI-Agent-OS" />
+      </Directory>
+    </Directory>
+
+    <Feature Id="Main" Title="LDI Agent OS scaffold" Level="1">
+      <ComponentGroupRef Id="LDIPayload" />
+    </Feature>
+
+  </Product>
+</Wix>
