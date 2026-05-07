@@ -1,0 +1,28 @@
+{
+  "$schema": "../../orchestration/_schemas/routing.schema.json",
+  "department": "sales-operations",
+  "_status": "STUB -- Architect populates during the live Build Engine run",
+  "default_entry_point": "TODO(Architect)",
+  "internal_routes": [],
+  "external_routes": [
+    {
+      "to": "business-analyst.report-builder",
+      "when": "request needs cross-customer or historical analytical context",
+      "status_required": "live",
+      "handoff_keywords": ["analysis", "report", "pipeline-history"]
+    },
+    {
+      "to": "service-field-ops",
+      "when": "RFP includes service-coverage requirements",
+      "status_required": "live",
+      "handoff_keywords": ["service", "coverage", "SLA"]
+    },
+    {
+      "to": "_system.governance",
+      "when": "any sub-agent detects Tier 3 cross-flow (enterprise account engagement)",
+      "approver": "Raine + Robert"
+    }
+  ],
+  "handoff_block_format": "see ~/LDI-Agent-OS/CLAUDE.md (canonical)",
+  "audit_log_required": true
+}

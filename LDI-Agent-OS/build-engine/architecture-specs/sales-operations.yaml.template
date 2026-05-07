@@ -1,0 +1,131 @@
+# Architecture Spec Template -- Sales Operations
+#
+# This is the .yaml.template the live Architect agent fills in during the
+# first Build Engine run for sales-operations. The shape is enforced by
+# .claude/agents/architect/CLAUDE.md. Sam, the Sales Ops lead, and Raine
+# all sign off in the `signoffs:` block before the Scaffolder runs.
+#
+# Anything marked TODO(Architect) is filled by the live run.
+
+dept: sales-operations
+version: 0.1.0
+sponsor: Robert Handel               # external sponsor; sales-facing
+lead: TODO(Architect)                # actual Sales Ops lead
+sensitivity_tier: 2                  # bumps to 3 if engagement is enterprise account
+
+intended_use: |
+  TODO(Architect): 2-3 sentences describing what sales-operations does
+  inside the Agent OS. Anchor to the discovery package's intake.md
+  workflows.
+
+prohibited_use: |
+  No client-facing output sent without Robert sign-off when an enterprise
+  account is involved. No registry self-write. Discovery-style scans into
+  HubSpot are pattern-only -- contact bodies are off limits.
+
+residual_risk: |
+  TODO(Architect): name the top 2-3 risks identified in the discovery
+  package and their mitigations.
+
+sub_agents:
+  - name: rfp-analyst
+    role: Reads RFPs, pulls pricing, drafts first-cut responses
+    inputs: [RFP PDF path, customer context]
+    outputs: [draft .docx response, pricing .xlsx]
+    skills_used:
+      - pdf
+      - docx
+      - xlsx
+      - saleschain-pricing-lookup
+      - eautomate-inventory-query
+    sensitivity_tier: 2
+
+  - name: pricing-advisor
+    role: Answers pricing questions, flags non-standard deals
+    inputs: [SKU, qty, customer]
+    outputs: [pricing JSON, optional .xlsx quote sheet]
+    skills_used:
+      - saleschain-pricing-lookup
+      - xlsx
+    sensitivity_tier: 2
+
+  - name: deal-tracker
+    role: Monitors deal status, drafts updates, flags stalled opportunities
+    inputs: [HubSpot deal id or filter]
+    outputs: [deal status .md note, stall-list .xlsx]
+    skills_used:
+      - xlsx
+      - docx
+    sensitivity_tier: 2
+
+  - name: rep-enablement
+    role: Produces battle cards, competitive briefs, call-prep one-pagers
+    inputs: [topic, customer]
+    outputs: [.docx one-pager]
+    skills_used:
+      - docx
+      - saleschain-pricing-lookup
+    sensitivity_tier: 2
+
+  - name: pipeline-reporter
+    role: Generates weekly and monthly pipeline reports from HubSpot + Power BI
+    inputs: [period]
+    outputs: [.xlsx pipeline snapshot, refreshed Power BI tile]
+    skills_used:
+      - xlsx
+      - ceo-juice-power-bi
+    sensitivity_tier: 2
+
+connected_systems:
+  - HubSpot
+  - SalesChain
+  - e-automate
+  - Power BI
+  - MS365
+
+handoff_keywords:
+  - rfp
+  - pricing
+  - quote
+  - deal
+  - pipeline
+  - battle-card
+
+skills_to_inherit:
+  - saleschain-pricing-lookup
+  - eautomate-inventory-query
+  - ceo-juice-power-bi
+  - xlsx
+  - docx
+  - pdf
+
+skills_to_publish: []
+# TODO(Architect): nominate any sales-ops-local skills (e.g.
+# competitor-grid-builder) for promotion to .claude/skills/.
+
+routing:
+  internal: |
+    rfp-analyst is the primary entry for inbound RFP PDFs.
+    pricing-advisor is the entry for ad-hoc pricing questions.
+    pipeline-reporter is the entry for cadence reports.
+    deal-tracker and rep-enablement are invoked from any of the above
+    when the request shape implies their role.
+
+  external:
+    - to: business-analyst.report-builder
+      when: request needs cross-customer or historical analytical context
+      payload: work-item-yaml (BA's canonical shape)
+    - to: service-field-ops
+      when: RFP includes service-coverage requirements
+      payload: customer + scope summary
+      status_required: live
+
+signoffs:
+  sam_oakes: false
+  dept_lead: false       # set name in `lead:` once known
+  raine: false
+
+notes: |
+  TODO(Architect): add any collisions with existing handoff_keywords,
+  any explicit deviations from the BA pattern, and the discovery scan
+  reference path.
