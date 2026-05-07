@@ -1,0 +1,77 @@
+{
+  "$schema": "https://cowork.anthropic/schemas/plugin.v1.json",
+  "name": "ldi-agent-os-client",
+  "displayName": "LDI Agent OS -- Client",
+  "version": "2.0.0",
+  "description": "End-user client plugin for LDI Agent OS. Bundles the Tier 1 Enterprise Master Router, the shared skills library, the shared templates, and the live departments. Does NOT bundle the Build Engine, has NO registry write authority, and CANNOT create new departments.",
+  "audience": "all-employees",
+  "audience_members": "every LDI Connect employee in a deployed department",
+  "components": {
+    "agents": [],
+    "skills": [
+      ".claude/skills/eautomate-inventory-query",
+      ".claude/skills/eautomate-billing-recon",
+      ".claude/skills/saleschain-pricing-lookup",
+      ".claude/skills/ceo-juice-power-bi",
+      ".claude/skills/xlsx",
+      ".claude/skills/docx",
+      ".claude/skills/pdf"
+    ],
+    "governance": [
+      "governance/acceptable-use-policy.md",
+      "governance/approved-tools.md"
+    ],
+    "orchestration": [
+      "CLAUDE.md",
+      "orchestration/enterprise-router.md",
+      "orchestration/department-registry.json"
+    ],
+    "shared": [
+      "shared/knowledge-base",
+      "shared/templates",
+      "shared/audit-log/README.md",
+      "shared/audit-log/activity.jsonl"
+    ],
+    "departments_live": [
+      "departments/business-analyst"
+    ],
+    "docs": [
+      "docs/runbook.md",
+      "docs/cowork-cheatsheet.md",
+      "docs/governance-ownership.md"
+    ]
+  },
+  "explicitly_excluded": {
+    "build_engine_agents": ".claude/agents/{discovery,architect,scaffolder,validator,deployer}",
+    "build_engine_workspace": "build-engine/",
+    "scaffolded_departments": "departments/sales-operations (until live), departments/service-field-ops (queued)",
+    "internal_docs": "docs/cowork-handoff/, docs/operations-cadence.md, docs/build-engine-index.md, docs/acceptance-report.md, governance/nist-controls.md, governance/soc2-pointers.md, orchestration/cross-dept-handoff-log.md"
+  },
+  "install_paths": {
+    "root": "~/LDI-Agent-OS/"
+  },
+  "required_connectors": [
+    "ms365",
+    "saleschain",
+    "eautomate",
+    "ceo_juice",
+    "power_bi",
+    "gmail",
+    "calendar"
+  ],
+  "required_permissions": {
+    "filesystem": ["~/LDI-Agent-OS/** (read; write only into departments/<live>/out/, shared/audit-log/activity.jsonl append)"],
+    "network_egress": "deny-by-default; tenant-scoped only",
+    "registry_write": "DENIED -- this plugin has no registry write capability",
+    "build_engine_invoke": "DENIED -- this plugin does not ship the Build Engine"
+  },
+  "prerequisites": [
+    "Build Engine plugin published first",
+    "At least one department with status: live in registry",
+    "Connectors bound by Dan"
+  ],
+  "signing": {
+    "required_signoffs": ["Evan Hantman", "Robert Handel", "Raine"],
+    "publisher": "Dan Tier"
+  }
+}

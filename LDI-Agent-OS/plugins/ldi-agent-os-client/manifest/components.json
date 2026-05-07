@@ -1,0 +1,76 @@
+{
+  "plugin": "ldi-agent-os-client",
+  "version": "2.0.0",
+  "generated_on": "2026-05-07",
+  "components": {
+    "agents": [],
+    "skills": [
+      {"path": ".claude/skills/eautomate-inventory-query/SKILL.md", "tier": 2},
+      {"path": ".claude/skills/eautomate-billing-recon/SKILL.md", "tier": 2},
+      {"path": ".claude/skills/saleschain-pricing-lookup/SKILL.md", "tier": 2},
+      {"path": ".claude/skills/ceo-juice-power-bi/SKILL.md", "tier": 2},
+      {"path": ".claude/skills/xlsx/SKILL.md", "tier": 1},
+      {"path": ".claude/skills/docx/SKILL.md", "tier": 1},
+      {"path": ".claude/skills/pdf/SKILL.md", "tier": 1}
+    ],
+    "governance_public": [
+      "governance/acceptable-use-policy.md",
+      "governance/approved-tools.md"
+    ],
+    "orchestration": [
+      "CLAUDE.md",
+      "orchestration/enterprise-router.md",
+      "orchestration/department-registry.json"
+    ],
+    "shared_kb": [
+      "shared/knowledge-base/ldi-org-chart.md",
+      "shared/knowledge-base/enterprise-accounts.md",
+      "shared/knowledge-base/manufacturer-index.md",
+      "shared/knowledge-base/escalation-rules.md",
+      "shared/knowledge-base/product-catalog.md"
+    ],
+    "shared_templates": [
+      "shared/templates/rfp-response-template.md",
+      "shared/templates/pricing-proposal-template.md",
+      "shared/templates/dashboard-shell-template.md",
+      "shared/templates/performance-review-self.md",
+      "shared/templates/performance-review-supervisor.md",
+      "shared/templates/executive-summary-template.md"
+    ],
+    "audit_log": [
+      "shared/audit-log/README.md",
+      "shared/audit-log/activity.jsonl"
+    ],
+    "departments_live": [
+      {"path": "departments/business-analyst/", "status": "live"}
+    ],
+    "docs_public": [
+      "docs/runbook.md",
+      "docs/cowork-cheatsheet.md",
+      "docs/governance-ownership.md"
+    ]
+  },
+  "explicitly_excluded": {
+    "build_engine_agents": [
+      ".claude/agents/discovery",
+      ".claude/agents/architect",
+      ".claude/agents/scaffolder",
+      ".claude/agents/validator",
+      ".claude/agents/deployer"
+    ],
+    "build_engine_workspace": "build-engine/",
+    "scaffolded_only_departments": [
+      "departments/sales-operations",
+      "departments/service-field-ops"
+    ],
+    "internal_only_docs": [
+      "governance/nist-controls.md",
+      "governance/soc2-pointers.md",
+      "orchestration/cross-dept-handoff-log.md",
+      "docs/cowork-handoff/",
+      "docs/operations-cadence.md",
+      "docs/build-engine-index.md",
+      "docs/acceptance-report.md"
+    ]
+  }
+}

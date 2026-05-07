@@ -1,0 +1,78 @@
+{
+  "plugin": "ldi-agent-os-build-engine",
+  "version": "2.0.0",
+  "generated_on": "2026-05-07",
+  "components": {
+    "agents": [
+      {"path": ".claude/agents/discovery/CLAUDE.md", "role": "MS365 signal scan + structured intake"},
+      {"path": ".claude/agents/architect/CLAUDE.md", "role": "Discovery -> architecture spec"},
+      {"path": ".claude/agents/scaffolder/CLAUDE.md", "role": "Spec -> Standard Department Package"},
+      {"path": ".claude/agents/validator/CLAUDE.md", "role": "Four-battery validation; corrections list"},
+      {"path": ".claude/agents/deployer/CLAUDE.md", "role": "Sole writer to registry; promote skills; onboarding; +30 review"}
+    ],
+    "skills": [
+      {"path": ".claude/skills/eautomate-inventory-query/SKILL.md", "tier": 2, "used_by": ["business-analyst", "sales-operations", "service-field-ops"]},
+      {"path": ".claude/skills/eautomate-billing-recon/SKILL.md", "tier": 2, "used_by": ["business-analyst", "service-field-ops"]},
+      {"path": ".claude/skills/saleschain-pricing-lookup/SKILL.md", "tier": 2, "used_by": ["sales-operations", "business-analyst"]},
+      {"path": ".claude/skills/ceo-juice-power-bi/SKILL.md", "tier": 2, "used_by": ["business-analyst", "sales-operations"]},
+      {"path": ".claude/skills/xlsx/SKILL.md", "tier": 1, "used_by": ["business-analyst", "sales-operations", "service-field-ops"]},
+      {"path": ".claude/skills/docx/SKILL.md", "tier": 1, "used_by": ["business-analyst", "sales-operations", "service-field-ops"]},
+      {"path": ".claude/skills/pdf/SKILL.md", "tier": 1, "used_by": ["business-analyst", "sales-operations", "service-field-ops"]}
+    ],
+    "governance": [
+      {"path": "governance/acceptable-use-policy.md", "owner": "Evan + Raine"},
+      {"path": "governance/nist-controls.md", "owner": "Raine"},
+      {"path": "governance/approved-tools.md", "owner": "Raine"},
+      {"path": "governance/soc2-pointers.md", "owner": "Raine"}
+    ],
+    "orchestration": [
+      {"path": "CLAUDE.md", "role": "Tier 1 Enterprise Master Router"},
+      {"path": "orchestration/enterprise-router.md", "role": "Router runtime spec"},
+      {"path": "orchestration/department-registry.json", "role": "Registry (Deployer-only writer)"},
+      {"path": "orchestration/cross-dept-handoff-log.md", "role": "Append-only handoff history"}
+    ],
+    "shared_kb": [
+      "shared/knowledge-base/ldi-org-chart.md",
+      "shared/knowledge-base/enterprise-accounts.md",
+      "shared/knowledge-base/manufacturer-index.md",
+      "shared/knowledge-base/escalation-rules.md",
+      "shared/knowledge-base/product-catalog.md"
+    ],
+    "shared_templates": [
+      "shared/templates/rfp-response-template.md",
+      "shared/templates/pricing-proposal-template.md",
+      "shared/templates/dashboard-shell-template.md",
+      "shared/templates/performance-review-self.md",
+      "shared/templates/performance-review-supervisor.md",
+      "shared/templates/executive-summary-template.md"
+    ],
+    "audit_log": [
+      "shared/audit-log/README.md",
+      "shared/audit-log/activity.jsonl"
+    ],
+    "departments_seed": [
+      {"path": "departments/business-analyst/", "status": "live"},
+      {"path": "departments/sales-operations/", "status": "scaffolded"},
+      {"path": "departments/service-field-ops/", "status": "queued (empty)"}
+    ],
+    "build_engine_workspace": [
+      "build-engine/discovery-scans/",
+      "build-engine/architecture-specs/",
+      "build-engine/scaffolds/",
+      "build-engine/validation-reports/",
+      "build-engine/deployments/"
+    ],
+    "docs": [
+      "docs/runbook.md",
+      "docs/operations-cadence.md",
+      "docs/cowork-handoff/ba-validation-checklist.md",
+      "docs/cowork-handoff/sales-ops-run-prep.md",
+      "docs/cowork-handoff/schedule-setup.md",
+      "docs/cowork-handoff/plugin-rollout.md",
+      "docs/build-engine-index.md",
+      "docs/cowork-cheatsheet.md",
+      "docs/governance-ownership.md",
+      "docs/acceptance-report.md"
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "$schema": "https://cowork.anthropic/schemas/plugin.v1.json",
+  "name": "ldi-agent-os-build-engine",
+  "displayName": "LDI Agent OS -- Build Engine",
+  "version": "2.0.0",
+  "description": "Tier 0 Build Engine for LDI Agent OS. Bundles the five meta-agents (Discovery, Architect, Scaffolder, Validator, Deployer), the shared skills library, governance config, and the root folder instructions. Restricted to the deployment team -- this plugin carries the power to create, register, and deploy departments.",
+  "audience": "deployment-team",
+  "audience_members": ["Evan Hantman", "Sam Oakes", "Matt Stabile"],
+  "components": {
+    "agents": [
+      ".claude/agents/discovery",
+      ".claude/agents/architect",
+      ".claude/agents/scaffolder",
+      ".claude/agents/validator",
+      ".claude/agents/deployer"
+    ],
+    "skills": [
+      ".claude/skills/eautomate-inventory-query",
+      ".claude/skills/eautomate-billing-recon",
+      ".claude/skills/saleschain-pricing-lookup",
+      ".claude/skills/ceo-juice-power-bi",
+      ".claude/skills/xlsx",
+      ".claude/skills/docx",
+      ".claude/skills/pdf"
+    ],
+    "governance": [
+      "governance/acceptable-use-policy.md",
+      "governance/nist-controls.md",
+      "governance/approved-tools.md",
+      "governance/soc2-pointers.md"
+    ],
+    "orchestration": [
+      "CLAUDE.md",
+      "orchestration/enterprise-router.md",
+      "orchestration/department-registry.json",
+      "orchestration/cross-dept-handoff-log.md"
+    ],
+    "shared": [
+      "shared/knowledge-base",
+      "shared/templates",
+      "shared/audit-log/README.md",
+      "shared/audit-log/activity.jsonl"
+    ],
+    "build_engine_workspace": [
+      "build-engine/discovery-scans",
+      "build-engine/architecture-specs",
+      "build-engine/scaffolds",
+      "build-engine/validation-reports",
+      "build-engine/deployments"
+    ],
+    "departments_seed": [
+      "departments/business-analyst",
+      "departments/sales-operations",
+      "departments/service-field-ops"
+    ],
+    "docs": [
+      "docs/runbook.md",
+      "docs/operations-cadence.md",
+      "docs/cowork-handoff",
+      "docs/build-engine-index.md",
+      "docs/cowork-cheatsheet.md",
+      "docs/governance-ownership.md"
+    ]
+  },
+  "install_paths": {
+    "root": "~/LDI-Agent-OS/"
+  },
+  "required_connectors": [
+    "ms365",
+    "google_drive",
+    "saleschain",
+    "eautomate",
+    "ceo_juice",
+    "power_bi",
+    "hubspot",
+    "zapier",
+    "bitly",
+    "gmail",
+    "calendar"
+  ],
+  "required_permissions": {
+    "filesystem": ["~/LDI-Agent-OS/** (read/write)"],
+    "network_egress": "deny-by-default; tenant-scoped only",
+    "registry_write": ".claude/agents/deployer only",
+    "audit_log_append": "all agents"
+  },
+  "prerequisites": [
+    "Anthropic Team or Enterprise tenant",
+    "Cowork private marketplace access",
+    "All required_connectors bound by Dan",
+    "AUP snapshot at governance/acceptable-use-policy.md matches canonical web copy"
+  ],
+  "signing": {
+    "required_signoffs": ["Evan Hantman", "Robert Handel", "Raine"],
+    "publisher": "Dan Tier"
+  }
+}
