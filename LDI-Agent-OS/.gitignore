@@ -1,0 +1,48 @@
+# LDI Agent OS — local artifacts to keep out of git
+
+# --- Re-include rules (parent repo .gitignore has `build*` which shadows our
+#     build-engine/ tree and any `build-*` filenames). These !-rules restore
+#     the LDI Agent OS canonical paths.
+!build-engine/
+!build-engine/**
+!**/build-progress.jsonl
+!**/build-engine/
+
+
+# Logs
+*.log
+shared/audit-log/*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Node / tooling
+node_modules/
+dist/
+build/
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+credentials.json
+secrets.json
+service-account*.json
+client_secret*.json
+*token*.json
+
+# Plugin packaging artifacts
+plugins/**/dist/
+plugins/**/*.tgz
+plugins/**/*.zip
+
+# Local Cowork/Claude session detritus
+.claude/cache/
+.claude/sessions/

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "_comment": "LDI Agent OS — initial tool allowlist. Network egress is denied by default per Raine's policy. Department-scoped overrides live in departments/<dept>/governance.config.",
+  "permissions": {
+    "defaultMode": "ask",
+    "allow": [
+      "Read",
+      "Write",
+      "Edit",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(pwd)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(jq:*)",
+      "mcp__filesystem__*",
+      "mcp__ms365__*",
+      "mcp__google_drive__*",
+      "mcp__zapier__*",
+      "mcp__bitly__*",
+      "mcp__gmail__*",
+      "mcp__calendar__*"
+    ],
+    "deny": [
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(nc:*)",
+      "Bash(ssh:*)",
+      "Bash(rm -rf:*)",
+      "WebFetch",
+      "WebSearch"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(git commit:*)",
+      "mcp__github__*"
+    ]
+  },
+  "env": {
+    "LDI_AGENT_OS_VERSION": "2.0.0",
+    "LDI_AUDIT_LOG": "shared/audit-log/activity.jsonl"
+  },
+  "hooks": {
+    "_comment": "Hooks intentionally empty at scaffold time. Sam configures /schedule cadences inside Cowork (see docs/cowork-handoff/schedule-setup.md)."
+  }
+}
