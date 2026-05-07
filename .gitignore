@@ -294,3 +294,7 @@ twp.json
 
 # Android 
 **/.cxx/*
+
+# LDI-Agent-OS scaffold — exempt from generic build*/dist/objfre/objchk patterns above
+!LDI-Agent-OS/
+!LDI-Agent-OS/**
